@@ -1,0 +1,393 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #112015;
+  background:
+    radial-gradient(circle at top left, rgba(187, 247, 208, 0.65), transparent 32%),
+    linear-gradient(135deg, #f4efe2 0%, #e5f2e0 45%, #d9ebf8 100%);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+input {
+  font: inherit;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.quiz-card {
+  width: min(820px, 100%);
+  background: rgba(255, 252, 247, 0.92);
+  border: 1px solid rgba(17, 32, 21, 0.1);
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(40, 66, 52, 0.14);
+  padding: 28px;
+  backdrop-filter: blur(12px);
+}
+
+.auth-card {
+  width: min(460px, 100%);
+}
+
+.quiz-header,
+.quiz-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.quiz-header-meta,
+.quiz-actions,
+.result-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #163b28;
+  color: #f7f5ef;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.score-text,
+.status-text,
+.answer-state {
+  color: #365240;
+  margin: 0;
+}
+
+.active-file,
+.file-hint {
+  color: #365240;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.question-title {
+  margin: 24px 0;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.2;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-label {
+  font-weight: 600;
+  color: #365240;
+}
+
+.auth-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 1px solid rgba(22, 59, 40, 0.14);
+  border-radius: 16px;
+  background: #ffffff;
+  color: #112015;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: #d47a2c;
+  box-shadow: 0 0 0 3px rgba(212, 122, 44, 0.18);
+}
+
+.auth-error {
+  margin: 0;
+  color: #9a2e1f;
+}
+
+.auth-button {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.options-list {
+  display: grid;
+  gap: 14px;
+}
+
+.option-button,
+.primary-button,
+.ghost-button,
+.test-item {
+  border: none;
+  border-radius: 18px;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.option-button {
+  width: 100%;
+  text-align: left;
+  min-height: 64px;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 59, 40, 0.08);
+  box-shadow: 0 8px 24px rgba(22, 59, 40, 0.08);
+  cursor: pointer;
+}
+
+.option-button:hover:enabled,
+.primary-button:hover:enabled,
+.ghost-button:hover:enabled,
+.test-item:hover:enabled {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(22, 59, 40, 0.14);
+}
+
+.option-button-correct {
+  background: #dff7e5;
+  color: #163b28;
+}
+
+.option-button-wrong {
+  background: #ffe1dc;
+  color: #7e1f12;
+}
+
+.option-button-disabled {
+  opacity: 0.72;
+}
+
+.primary-button {
+  min-height: 52px;
+  padding: 14px 20px;
+  background: #d47a2c;
+  color: #fff9f2;
+  cursor: pointer;
+}
+
+.ghost-button {
+  min-height: 48px;
+  padding: 12px 18px;
+  background: #f0e6d8;
+  color: #163b28;
+  cursor: pointer;
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.ghost-button:disabled,
+.test-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.result-card {
+  text-align: center;
+}
+
+.result-score {
+  margin: 18px 0 24px;
+  font-size: clamp(34px, 8vw, 52px);
+  font-weight: 800;
+  color: #163b28;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 32, 21, 0.36);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px;
+  z-index: 20;
+}
+
+.modal-card {
+  width: min(720px, 100%);
+  max-height: min(90vh, 860px);
+  overflow: auto;
+  background: #fffaf3;
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(17, 32, 21, 0.24);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modal-title,
+.modal-subtitle {
+  margin: 12px 0;
+  color: #112015;
+}
+
+.modal-section {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.tests-list {
+  display: grid;
+  gap: 12px;
+}
+
+.test-item {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  min-height: 72px;
+  padding: 16px 18px;
+  background: #ffffff;
+  cursor: pointer;
+  border: 1px solid rgba(22, 59, 40, 0.08);
+}
+
+.test-item-active {
+  background: #dff7e5;
+}
+
+.test-name {
+  font-weight: 700;
+  color: #163b28;
+}
+
+.test-meta {
+  color: #4f6757;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .quiz-card {
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .quiz-header,
+  .quiz-footer,
+  .modal-header,
+  .quiz-header-meta,
+  .quiz-actions,
+  .result-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quiz-actions,
+  .quiz-header-meta,
+  .result-actions {
+    width: 100%;
+  }
+
+  .score-text,
+  .active-file,
+  .answer-state,
+  .status-text {
+    font-size: 14px;
+  }
+
+  .question-title {
+    margin: 18px 0;
+    font-size: clamp(21px, 7vw, 28px);
+  }
+
+  .badge {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .option-button {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .primary-button,
+  .ghost-button {
+    width: 100%;
+  }
+
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-height: 92vh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    padding: 18px 16px 24px;
+  }
+
+  .test-item {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-shell {
+    padding: 8px;
+  }
+
+  .quiz-card {
+    padding: 16px 14px;
+    border-radius: 18px;
+  }
+
+  .auth-input,
+  .primary-button,
+  .ghost-button {
+    min-height: 50px;
+  }
+
+  .modal-card {
+    padding: 16px 14px 20px;
+  }
+}

@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: german-pj-backend
+    ports:
+      - "18000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: german-pj-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3200:5173"
+    restart: unless-stopped
